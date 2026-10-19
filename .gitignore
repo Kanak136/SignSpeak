@@ -1,0 +1,16 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Generated dataset inspection reports
+outputs/
+
+# Raw video dataset - keep locally
+data/raw/
+
+# Environment variables and secrets
+.env
