@@ -145,20 +145,20 @@ model.save(MODEL_DIR / "final_bilstm.keras")
 # 9. DISPLAY TRAINING SUMMARY
 # --------------------------------------------------
 
-best_epoch = int(np.argmin(history.history["val_loss"])) + 1
+best_loss_epoch = int(np.argmin(history.history["val_loss"]))
 
 print("\n========== TRAINING COMPLETE ==========")
 
-print("Best epoch:", best_epoch)
+print("Best epoch based on validation loss:", best_loss_epoch + 1)
 
 print(
-    "Best validation accuracy:",
-    f"{max(history.history['val_accuracy']):.4f}"
+    "Validation accuracy at best-loss epoch:",
+    f"{history.history['val_accuracy'][best_loss_epoch]:.4f}"
 )
 
 print(
     "Best validation loss:",
-    f"{min(history.history['val_loss']):.4f}"
+    f"{history.history['val_loss'][best_loss_epoch]:.4f}"
 )
 
 print("Best model:", MODEL_DIR / "best_bilstm.keras")
